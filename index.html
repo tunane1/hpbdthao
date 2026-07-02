@@ -1,0 +1,28 @@
+
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;overflow:hidden;height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#ff9a9e,#fad0c4,#a18cd1);background-image:url('background.jpg');background-size:cover;background-position:center 30%;background-repeat:no-repeat}
+@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.card{background:rgba(255,255,255,.18);backdrop-filter:blur(12px);padding:40px;border-radius:20px;text-align:center;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:700px}
+h1{font-size:56px}p{margin:20px 0;line-height:1.7}.cake{font-size:90px;animation:b 1s infinite}@keyframes b{50%{transform:translateY(-10px)}}
+button{padding:14px 30px;border:none;border-radius:30px;background:#ff4081;color:#fff;font-size:18px;cursor:pointer}
+.balloon{position:fixed;bottom:-60px;font-size:34px;animation:fly linear forwards}@keyframes fly{to{transform:translateY(-120vh)}}
+#msg{display:none;margin-top:20px;font-size:22px;color:#ffe}
+</style></head><body>
+<div class="card">
+<div class="cake">🎂</div>
+<h2>🎉 Chúc Mừng Sinh Nhật 🎉</h2>
+<h1>THANH THẢO</h1>
+<p>Chúc em luôn mạnh khỏe, hạnh phúc, gặp nhiều may mắn và đạt được mọi điều mình mong muốn. Chúc tuổi mới thật rực rỡ! ❤️</p>
+<button onclick="showWish()">🎁 Mở quà</button>
+<div id="msg">🎊 Happy Birthday! Chúc em có một ngày sinh nhật thật tuyệt vời! 🎊</div>
+</div>
+<script>
+function balloon(){let b=document.createElement('div');b.className='balloon';b.textContent=['🎈','🎉','⭐','💖'][Math.floor(Math.random()*4)];
+b.style.left=Math.random()*100+'vw';b.style.animationDuration=(4+Math.random()*4)+'s';document.body.appendChild(b);setTimeout(()=>b.remove(),8000)}
+setInterval(balloon,300);
+function showWish(){document.getElementById('msg').style.display='block';
+for(let i=0;i<150;i++){let c=document.createElement('div');c.textContent='🎊';c.style.position='fixed';c.style.left=Math.random()*100+'vw';c.style.top='-20px';c.style.fontSize='20px';c.style.transition='3s';document.body.appendChild(c);setTimeout(()=>{c.style.top='110vh';c.style.transform='rotate(720deg)'},10);setTimeout(()=>c.remove(),3200);}
+}
+</script></body></html>
